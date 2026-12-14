@@ -77,3 +77,69 @@ fn self_closing_builders_take_no_arguments() {
     }
     assert_eq!(rsx! {<row><spacer /><spacer /></row>}, 2);
 }
+
+#[test]
+fn builder_flags_and_argument_lists() {
+    #[derive(Default)]
+    struct Row {
+        full: bool,
+        position: (i32, i32),
+        color: [u8; 3],
+    }
+    impl Row {
+        fn fill(mut self) -> Self {
+            self.full = true;
+            self
+        }
+        fn offset(mut self, x: i32, y: i32) -> Self {
+            assert!(self.full);
+            self.position = (x, y);
+            self
+        }
+        fn tint(mut self, r: u8, g: u8, b: u8) -> Self {
+            self.color = [r, g, b];
+            self
+        }
+        fn point(mut self, p: (i32, i32)) -> Self {
+            self.position = p;
+            self
+        }
+        fn enabled(mut self, value: bool) -> Self {
+            self.full = value;
+            self
+        }
+    }
+    fn row(_: ()) -> Row {
+        Row::default()
+    }
+    let mut next = 0;
+    let result = rsx! {
+        <row fill offset={({next+=1;next},{next+=1;next})} tint={(1,2,3,)}></row>
+    };
+    assert_eq!(result.position, (1, 2));
+    assert_eq!(result.color, [1, 2, 3]);
+    assert_eq!(next, 2);
+    let point = (4, 5);
+    let single = rsx! {<row point={point} enabled={true}></row>};
+    assert_eq!(single.position, point);
+    assert!(single.full);
+}
+
+#[test]
+fn flags_and_tuples_remain_values_outside_builder_methods() {
+    struct Button {
+        disabled: bool,
+        origin: (i32, i32),
+    }
+    let b = rsx! {<Button disabled origin={(1,2)} />};
+    assert!(b.disabled);
+    assert_eq!(b.origin, (1, 2));
+    fn factory(_: &str, props: Vec<(&str, (i32, i32))>, _: Vec<()>) -> (i32, i32) {
+        props[0].1
+    }
+    assert_eq!(rsx! {@factory <button origin={(4,5)}/>}, (4, 5));
+    fn pair(p: (i32, i32)) -> (i32, i32) {
+        p
+    }
+    assert_eq!(rsx! {<pair>{(6,7)}</pair>}, (6, 7));
+}

@@ -117,6 +117,25 @@ impl Parse for Tag {
     }
 }
 impl Value {
+    // Only builder attributes are method invocations. Struct fields, factory
+    // props and children keep their original values, including tuples.
+    fn method_args(&self) -> TokenStream {
+        match self {
+            Self::Flag => return TokenStream::new(),
+            Self::Expr(block) => {
+                if let [syn::Stmt::Expr(syn::Expr::Tuple(tuple), None)] = &block.stmts[..]
+                    && tuple.elems.len() >= 2
+                    && tuple.attrs.is_empty()
+                {
+                    let args = &tuple.elems;
+                    return quote!(#args);
+                }
+            }
+            Self::Literal(_) => {}
+        }
+        self.tokens()
+    }
+
     fn tokens(&self) -> TokenStream {
         match self {
             Self::Flag => quote!(true),
@@ -176,8 +195,8 @@ impl Tag {
             quote_spanned!(name.span()=> #name { #(#attrs)* #child })
         } else {
             let attrs = self.attrs.iter().map(|(k, v)| {
-                let v = v.tokens();
-                quote!(.#k(#v))
+                let args = v.method_args();
+                quote!(.#k(#args))
             });
             quote!(#name(#content) #(#attrs)*)
         }

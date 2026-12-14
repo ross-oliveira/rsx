@@ -54,6 +54,7 @@ closures and child types. The last segment of a tag determines the convention.
 | `<ui::Icon active />` | `ui::Icon { active: true }` |
 | `<Panel title={s}>{body}</Panel>` | `Panel { title: s, children: body }` |
 | `<text size={14.0}>"Hi"</text>` | `text("Hi").size(14.0)` |
+| `<row fill offset={(x, y)}>{child}</row>` | `row(child).fill().offset(x, y)` |
 | `<spacer />` | `spacer()` |
 | `<row></row>` | `row(())` |
 | `<row><A /><B /></row>` | `row((A {}, B {}))` |
@@ -61,9 +62,13 @@ closures and child types. The last segment of a tag determines the convention.
 Use one root tag. Literal text must be quoted. Write arbitrary Rust inside
 braces, including blocks, conditionals, iterators and event closures.
 Use Rust identifiers for attribute names and Rust paths for tags.
-A lowercase tag calls a function, then applies each attribute as a
-single-argument method in source order. An uppercase tag constructs a
-struct. Multiple children form a tuple. Each independent expression can choose its own output mode.
+A lowercase tag calls a function, then applies its attributes as methods
+in source order. A bare flag calls a zero-argument method. An explicit
+value passes one argument, including `enabled={true}`. A tuple literal
+with two or more elements supplies separate arguments. To pass a tuple
+as one argument, bind it to a variable and use `position={point}`.
+Uppercase struct tags and factory calls keep boolean flags and tuples intact.
+An uppercase tag constructs a struct. Multiple children form a tuple. Each independent expression can choose its own output mode.
 
 **Object tree** uses a factory prefix on the root expression.
 
