@@ -1,0 +1,13 @@
+[package]
+name = "rsx-core"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+proc-macro2 = "1"
+syn = {version="2", features=["full"]}
+quote = "1"
+prettyplease = { version = "0.2", optional = true }
+
+[features]
+tools = ["dep:prettyplease", "proc-macro2/span-locations", "syn/visit", "syn/visit-mut"]

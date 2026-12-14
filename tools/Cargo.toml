@@ -1,0 +1,8 @@
+[package]
+name = "rsx-tools"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rsx-core = { path = "../core", features = ["tools"] }
+serde_json = "1"

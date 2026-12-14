@@ -1,0 +1,40 @@
+{
+  "scopeName": "source.rsx",
+  "patterns": [{ "include": "#root" }, { "include": "source.rust" }],
+  "repository": {
+    "root": {
+      "begin": "(?:^|(?<=[{(;=,|:])|(?<=\\breturn)|(?<==>))\\s*(?=(?:@[\\w:]+\\s*)?<[a-zA-Z_])",
+      "end": "(?<=>)",
+      "patterns": [
+        { "match": "@[\\w:]+", "name": "entity.name.function.rsx" },
+        { "include": "#element" }
+      ]
+    },
+    "element": {
+      "name": "meta.element.rsx",
+      "begin": "(<)([a-zA-Z_][\\w:]*)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.rsx" },
+        "2": { "name": "entity.name.tag.rsx" }
+      },
+      "end": "(/>)|(</)([\\w:]+)\\s*(>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.end.rsx" },
+        "2": { "name": "punctuation.definition.tag.begin.rsx" },
+        "3": { "name": "entity.name.tag.rsx" },
+        "4": { "name": "punctuation.definition.tag.end.rsx" }
+      },
+      "patterns": [
+        { "include": "#expression" },
+        { "include": "#element" },
+        { "match": ">", "name": "punctuation.definition.tag.end.rsx" },
+        { "match": "\\b\\w+(?=\\s*=)", "name": "entity.other.attribute-name.rsx" },
+        { "include": "source.rust" }
+      ]
+    },
+    "expression": {
+      "begin": "\\{", "end": "\\}",
+      "patterns": [{ "include": "#root" }, { "include": "#expression" }, { "include": "source.rust" }]
+    }
+  }
+}

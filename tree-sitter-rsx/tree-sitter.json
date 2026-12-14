@@ -1,0 +1,7 @@
+{
+  "grammars": [{
+    "name":"rsx", "scope":"source.rsx", "path":".", "file-types":["rsx"],
+    "highlights":["queries/highlights.scm"], "injection-regex":"^rsx$"
+  }],
+  "metadata":{"version":"0.1.0","license":"MIT"}
+}

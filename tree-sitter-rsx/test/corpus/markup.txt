@@ -1,0 +1,107 @@
+==================
+Typed props and embedded Rust
+==================
+fn view() { rsx! { <Panel title={user.name()}><text>"Hi"</text><Icon /></Panel> } }
+---
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (macro_invocation
+        (rsx_expression
+          (rsx_macro)
+          (rsx_element
+            (identifier)
+            (rsx_attribute
+              (identifier)
+              (block
+                (call_expression
+                  (field_expression
+                    (identifier)
+                    (field_identifier))
+                  (arguments))))
+            (rsx_element
+              (identifier)
+              (string_literal
+                (string_content))
+              (identifier))
+            (rsx_element
+              (identifier))
+            (identifier)))))))
+
+==================
+Factory and fragments of Rust
+==================
+fn view() { rsx! { @ui::jsx <div hidden>{a < b}</div> } }
+---
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (macro_invocation
+        (rsx_expression
+          (rsx_macro)
+          (scoped_identifier
+            (identifier)
+            (identifier))
+          (rsx_element
+            (identifier)
+            (rsx_attribute
+              (identifier))
+            (block
+              (binary_expression
+                (identifier)
+                (identifier)))
+            (identifier)))))))
+
+==================
+Bare returns, bindings and comparisons
+==================
+fn view<T>(p: T) { let a = <Icon />; if a < b { return <Panel>{a}</Panel>; } <View title={x.name()}><Icon /></View> }
+---
+
+(source_file
+  (function_item
+    (identifier)
+    (type_parameters
+      (type_parameter
+        (type_identifier)))
+    (parameters
+      (parameter
+        (identifier)
+        (type_identifier)))
+    (block
+      (let_declaration
+        (identifier)
+        (rsx_element
+          (identifier)))
+      (expression_statement
+        (if_expression
+          (binary_expression
+            (identifier)
+            (identifier))
+          (block
+            (expression_statement
+              (return_expression
+                (rsx_element
+                  (identifier)
+                  (block
+                    (identifier))
+                  (identifier)))))))
+      (rsx_element
+        (identifier)
+        (rsx_attribute
+          (identifier)
+          (block
+            (call_expression
+              (field_expression
+                (identifier)
+                (field_identifier))
+              (arguments))))
+        (rsx_element
+          (identifier))
+        (identifier)))))

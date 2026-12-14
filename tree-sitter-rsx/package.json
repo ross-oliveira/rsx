@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "tree-sitter-rust": "0.24.0"
+  },
+  "name": "tree-sitter-rsx",
+  "version": "0.1.0",
+  "scripts": {
+    "generate": "node generate.js && tree-sitter generate",
+    "test": "npm run generate && tree-sitter test",
+    "build": "npm run generate && tree-sitter build -o rsx.so"
+  }
+}

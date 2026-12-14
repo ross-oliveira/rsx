@@ -1,0 +1,53 @@
+{
+  "name": "rsx-language",
+  "displayName": "RSX for Rust",
+  "description": "Rust markup syntax, type information, completions and formatting",
+  "publisher": "rsx-local",
+  "version": "0.2.0",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./extension.js",
+  "categories": [
+    "Programming Languages",
+    "Formatters"
+  ],
+  "dependencies": {
+    "vscode-languageclient": "9.0.1"
+  },
+  "scripts": {
+    "package": "npx --yes @vscode/vsce@3.6.2 package --allow-missing-repository --skip-license"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "rsx",
+        "extensions": [
+          ".rsx"
+        ],
+        "aliases": [
+          "RSX"
+        ],
+        "configuration": "./language.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "rsx",
+        "scopeName": "source.rsx",
+        "path": "./syntax.json"
+      }
+    ],
+    "configuration": {
+      "title": "RSX",
+      "properties": {
+        "rsx.serverPath": {
+          "type": "string",
+          "default": "rsx-lsp",
+          "scope": "machine",
+          "description": "Path to the rsx-lsp executable."
+        }
+      }
+    }
+  }
+}

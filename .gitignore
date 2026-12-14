@@ -1,0 +1,6 @@
+/target
+node_modules/
+*.vsix
+/tree-sitter-rsx/src/
+nvim.log
+/tree-sitter-rsx/rsx.so
